@@ -1,0 +1,37 @@
+import type { VNode } from 'snabbdom';
+import type { Token } from '../model/types';
+import type { IReadingSpan } from '../readingText';
+import type { ImageMounts } from '../resources/imageMounts';
+import type { IContainerRenderOptions, IInlineCursor, IInlineEnvironment, IRenderBlock } from './types';
+import { ImageResources } from '../resources/images';
+import backlashInToken from './backlashInToken';
+import delEmStrongFac from './delEmStrongFactory';
+import highlight from './highlight';
+import htmlRuby from './htmlRuby';
+import image from './image';
+import lineBreakHighlights from './lineBreakHighlights';
+import loadImageAsync from './loadImageAsync';
+declare class Renderer {
+    private _environment;
+    readonly mounts: ImageMounts;
+    reading: boolean;
+    backlashInToken: typeof backlashInToken;
+    highlight: typeof highlight;
+    lineBreakHighlights: typeof lineBreakHighlights;
+    loadImageAsync: typeof loadImageAsync;
+    image: typeof image;
+    delEmStrongFac: typeof delEmStrongFac;
+    htmlRuby: typeof htmlRuby;
+    loadMathMap: Map<string, string | VNode | (string | VNode)[] | undefined>;
+    readonly images: ImageResources;
+    constructor(_environment: () => IInlineEnvironment, mounts: ImageMounts, images?: ImageResources);
+    get environment(): IInlineEnvironment;
+    private _checkConflicted;
+    getClassName(outerClass: string | undefined, block: IRenderBlock, token: Pick<Token, 'range' | 'highlights'>, cursor: IInlineCursor): string;
+    getHighlightClassName(active: boolean): string;
+    renderToken(opts: IContainerRenderOptions): (VNode | string)[];
+    invalidateImages(): void;
+    dispose(): void;
+    output(tokens: Token[], block: IRenderBlock, cursor: IInlineCursor, readingSpans?: IReadingSpan[]): string;
+}
+export default Renderer;

@@ -1,0 +1,32 @@
+import type Parent from '../block/base/parent';
+import type { Muya } from '../muya';
+import type { Nullable } from '../types';
+import type { IClipboardPayload } from './copyData';
+import { CopyType, PasteType } from './types';
+export declare function shouldCrossBlockCut(key: string, metaKey: boolean, ctrlKey: boolean): boolean;
+export declare function crossBlockReplacement(inputType: string, data: Nullable<string>): Nullable<string>;
+declare class Clipboard {
+    muya: Muya;
+    copyType: CopyType;
+    pasteType: PasteType;
+    copyInfo: string;
+    get selection(): import("../selection").default;
+    get scrollPage(): Nullable<import("../block/scrollPage").ScrollPage>;
+    static create(muya: Muya): Clipboard;
+    constructor(muya: Muya);
+    private _listen;
+    getClipboardData(): IClipboardPayload;
+    copyHandler(event: ClipboardEvent): void;
+    cutHandler(): void;
+    pasteHandler(event: ClipboardEvent, rawText?: string, rawHtml?: string): Promise<void>;
+    copyAsMarkdown(): void;
+    copyAsHtml(): void;
+    copyAsRich(): void;
+    copyBlockAs(block: Parent, copyType: CopyType): Promise<boolean>;
+    pasteAsPlainText(): Promise<void>;
+    pasteReviewed(text: string, html: string): Promise<void>;
+    pasteImage(src: string): Promise<void>;
+    private _readClipboardText;
+    copy(type: CopyType, info: string): void;
+}
+export default Clipboard;

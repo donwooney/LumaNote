@@ -1,0 +1,13 @@
+import type { Muya } from '../../../muya';
+import type { IFootnoteBlockMeta, IFootnoteBlockState } from '../../../state/types';
+import Parent from '../../base/parent';
+declare class Footnote extends Parent {
+    meta: IFootnoteBlockMeta;
+    static blockName: string;
+    static create(muya: Muya, state: IFootnoteBlockState): Footnote;
+    get path(): (string | number)[];
+    protected get isContainerBlock(): boolean;
+    constructor(muya: Muya, { meta }: IFootnoteBlockState);
+    getState(): IFootnoteBlockState;
+}
+export default Footnote;

@@ -1,0 +1,17 @@
+{
+  "language": "zh-CN",
+  "fontSize": 17,
+  "lineHeight": 1.75,
+  "editorLineWidth": "850px",
+  "editorFontFamily": "Microsoft YaHei",
+  "fileSortBy": "title",
+  "openedFilesInSidebar": false,
+  "tocPosition": "right",
+  "wordWrapInToc": true,
+  "theme": "light",
+  "followSystemTheme": false,
+  "imagePreferRelativeDirectory": true,
+  "autoSave": true,
+  "autoSaveDelay": 3000,
+  "defaultDirectoryToOpen": "D:\\Markdown"
+}

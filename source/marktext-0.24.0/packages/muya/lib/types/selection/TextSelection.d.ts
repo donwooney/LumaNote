@@ -1,0 +1,33 @@
+import type Content from '../block/base/content';
+import type { TBlockPath } from '../block/types';
+import type { Muya } from '../muya';
+import type { Nullable } from '../types';
+import type Selection from './index';
+import type { IAnchorFocusInfo, INodeOffset, IResolvedTextSelection } from './types';
+declare class TextSelection {
+    private _muya;
+    private _selection;
+    anchorPath: TBlockPath;
+    anchorBlock: Nullable<Content>;
+    focusPath: TBlockPath;
+    focusBlock: Nullable<Content>;
+    anchor: Nullable<INodeOffset>;
+    focus: Nullable<INodeOffset>;
+    private _doc;
+    private _selectInfo;
+    constructor(_muya: Muya, _selection: Selection);
+    private get _scrollPage();
+    get isSelectionInSameBlock(): boolean;
+    collapse(): void;
+    selectAllContent(): void;
+    getSelection(): IResolvedTextSelection | null;
+    getSelectedText(selection?: IResolvedTextSelection | null): string;
+    setSelection(anchor: IAnchorFocusInfo, focus: IAnchorFocusInfo): void;
+    private _emitSelectionChange;
+    private _listenSelectActions;
+    private _selectRange;
+    private _select;
+    private _setFocus;
+    private _updateSelection;
+}
+export default TextSelection;

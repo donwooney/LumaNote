@@ -1,0 +1,35 @@
+import type { Muya } from '../../../index';
+import type { IHighlight } from '../../../inline/model/types';
+import type { IRenderCursor } from '../../../selection/types';
+import type { Nullable } from '../../../types';
+import type Paragraph from '../../commonMark/paragraph';
+import Format from '../../base/format';
+declare class ParagraphContent extends Format {
+    parent: Nullable<Paragraph>;
+    static blockName: string;
+    static create(muya: Muya, text: string): ParagraphContent;
+    constructor(muya: Muya, text: string);
+    getAnchor(): Nullable<Paragraph>;
+    update(cursor?: IRenderCursor, highlights?: IHighlight[]): void;
+    backspaceHandler(event: Event): void;
+    inputHandler(event: Event): void;
+    private _enterConvert;
+    private _enterInBlockQuote;
+    private _enterInListItem;
+    private _matchBlockConversion;
+    enterHandler(event: Event): void;
+    private _paragraphParentType;
+    private _handleBackspaceInBlockQuote;
+    private _handleBackspaceInGithubAlert;
+    private _handleBackspaceInParagraph;
+    private _handleBackspaceInFootnote;
+    private _handleBackspaceInList;
+    private _getUnindentType;
+    private _canIndentListItem;
+    private _placeCursorIn;
+    private _unindentListItem;
+    private _indentListItem;
+    private _checkCursorAtEndFormat;
+    tabHandler(event: Event): void;
+}
+export default ParagraphContent;

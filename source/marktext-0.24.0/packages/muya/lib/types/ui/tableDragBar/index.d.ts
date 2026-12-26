@@ -1,0 +1,32 @@
+import type Table from '../../block/gfm/table';
+import type TableBodyCell from '../../block/gfm/table/cell';
+import type { Muya } from '../../index';
+import BaseFloat from '../baseFloat';
+import './index.css';
+type BarType = 'bottom' | 'right';
+export declare function getAllTableCells(tableBlock: Table): HTMLTableCellElement[][];
+export declare function getIndex(barType: BarType, cellBlock: TableBodyCell): number;
+export declare class TableDragBar extends BaseFloat {
+    static pluginName: string;
+    private _block;
+    private _mouseTimer;
+    private _dragEventIds;
+    private _isDragTableBar;
+    private _barType;
+    private _dragInfo;
+    constructor(muya: Muya, options?: {});
+    listen(): void;
+    private _mousedown;
+    private _mouseup;
+    private _startDrag;
+    private _docMousemove;
+    private _docMouseup;
+    private _calculateCurIndex;
+    private _setDragTargetStyle;
+    private _setSwitchStyle;
+    private _setDropTargetStyle;
+    private _switchTableData;
+    private _resetDragTableBar;
+    private _render;
+}
+export {};

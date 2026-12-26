@@ -1,0 +1,30 @@
+@media screen{
+.luma-proof[open]{display:flex;flex-direction:column;padding:0;inset:0;margin:auto;width:min(1040px,95vw);height:94vh;max-height:96vh;box-sizing:border-box;border:none;border-radius:12px;box-shadow:0 16px 65px #0003;color:var(--editorColor,#263635);background:var(--editorBgColor,#fff);font:14px/1.6 "Microsoft YaHei",sans-serif}
+.luma-proof::backdrop{background:#13242060}
+.luma-proof :is(header,nav,footer){display:flex;align-items:center;gap:8px;padding:8px 15px;flex:none}
+.luma-proof header strong{flex:1;margin-left:10px}
+.luma-proof nav{justify-content:center;border-top:1px solid #8883;padding:4px}
+.luma-proof :is(footer,header span){font-size:12px}
+.luma-proof button,.luma-proof input{border:0;background:transparent;color:inherit;font:inherit;border-radius:6px;padding:5px 10px;cursor:pointer}
+.luma-proof button:hover,.luma-proof input{background:#8882}
+.luma-proof button:disabled{opacity:.4}
+.luma-proof button[data-save]{background:#126b52;color:white}
+.luma-proof input{width:60px;text-align:center;padding:3px}
+.luma-proof section{background:#dfe5e3;overflow:auto;flex:1;min-height:0;padding:16px}
+.luma-proof canvas{display:block;margin:auto;box-shadow:0 3px 10px #1c372224}
+@media(max-width:610px){.luma-proof header span,.luma-proof header strong{display:none}.luma-proof header{justify-content:space-between}.luma-proof nav{gap:0}.luma-proof button{padding:4px 7px}}
+}
+@media print{.luma-proof{display:none!important}}
+.print-container article.markdown-body{width:100%!important;max-width:none!important;padding:0!important;box-sizing:border-box;min-width:0!important;line-break:strict;text-autospace:normal}
+.print-container .markdown-body :is(p,li,blockquote,td,th,a){word-break:normal;overflow-wrap:anywhere;line-break:strict;orphans:2;widows:2}
+.print-container .markdown-body :is(h1,h2,h3,h4,h5,h6){break-after:avoid;break-inside:avoid}
+.print-container .markdown-body table{display:table!important;max-width:calc(100% - 2px);width:calc(100% - 2px);margin-inline:1px;overflow:visible!important;break-inside:auto}
+.print-container .markdown-body table.fit-wide{table-layout:fixed;font-size:.9em}
+.print-container .markdown-body tr{break-inside:avoid}
+.print-container .markdown-body :is(th,td){padding:.35em .58em!important;white-space:normal!important}
+.print-container .markdown-body thead{display:table-header-group}
+.print-container .markdown-body :is(code,pre,.katex){text-autospace:no-autospace;line-break:auto;letter-spacing:normal;text-indent:0}
+.print-container .markdown-body :is(pre,pre code){white-space:pre-wrap!important;overflow-wrap:anywhere!important;overflow:visible!important}
+.print-container .markdown-body :is(.katex-display,figure,img){break-inside:avoid;overflow:visible!important}
+.print-container .markdown-body img{max-width:100%!important;max-height:var(--paper-height);object-fit:contain}
+.print-container .markdown-body .katex-display{display:block;white-space:nowrap}

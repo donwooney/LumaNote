@@ -1,0 +1,38 @@
+import { SessionLifecycle } from '../types/applicationState'
+import type { ApplicationState, WindowLayoutState } from '../types/applicationState'
+
+export const createDefaultLayout = (
+  preferences: { tocPosition: 'left' | 'right'; sourceCodeModeEnabled: boolean } = {
+    tocPosition: 'left',
+    sourceCodeModeEnabled: false
+  }
+): WindowLayoutState => ({
+  sidebar: {
+    visible: true,
+    activeView: 'files',
+    preferredWidthPx: 236,
+    openedFiles: { expanded: false, preferredHeightPx: 112 }
+  },
+  outline: { visible: false, position: preferences.tocPosition, preferredWidthPx: 220 },
+  tabBar: { visible: true },
+  modes: { sourceCode: preferences.sourceCodeModeEnabled, focus: false, typewriter: false }
+})
+
+export const createEmptyApplicationState = (
+  sessionId: string,
+  nowMs: number
+): ApplicationState => ({
+  schemaVersion: 1,
+  revision: 0,
+  updatedAtMs: nowMs,
+  session: {
+    id: sessionId,
+    lifecycle: SessionLifecycle.RUNNING,
+    windows: [],
+    activeWindowId: null,
+    lastWindow: null
+  },
+  lastActiveWorkspaceId: null,
+  recentWorkspaces: [],
+  recentEmptyWindowLayout: null
+})

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#26336b"/><stop offset="1" stop-color="#0b0c26"/></linearGradient>
+<linearGradient id="a" x2=".45" y2="1"><stop stop-color="#b6fff8"/><stop offset=".45" stop-color="#53e0ff"/><stop offset="1" stop-color="#4674ff"/></linearGradient>
+<linearGradient id="b" x2="1" y2=".25"><stop stop-color="#4674ff"/><stop offset=".6" stop-color="#966dff"/><stop offset="1" stop-color="#d7acff"/></linearGradient>
+</defs>
+<rect x="6" y="6" width="244" height="244" rx="57" fill="url(#bg)"/>
+<path d="M54 183L81 66Q84 52 99 52H147L123 156Q119 175 101 186L63 203Q50 201 54 183Z" fill="url(#a)"/>
+<path d="M63 203Q76 201 87 187L113 155Q121 145 137 145H211L177 191Q168 203 153 203Z" fill="url(#b)"/>
+<path d="M187 37Q192 75 228 81Q192 87 187 125Q180 87 145 81Q180 75 187 37Z" fill="#f3ffff"/>
+</svg>
